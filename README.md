@@ -1,172 +1,64 @@
-Argentum integration/staging tree
-========================================
+![Argentum integration and staging tree](assets/argentum-wallet-desktop-client-app-banner.png)
 
-[Website](http://www.argentum.io)
+# Argentum integration and staging tree
 
-Copyright (c) 2009-2015 Bitcoin Core Developers
+The integration and staging source tree for the Argentum (ARG) proof-of-work network. The downloads below are the companion Argentum Wallet desktop app.
 
-Copyright (c) 2013-2017 Argentum Developers
+<p align="center"><a href="https://github.com/argentumcoin/argentum-wallet/blob/HEAD/LICENSE"><img src="assets/badge-license.svg" alt="License"></a> <a href="https://github.com/argentumcoin/argentum-wallet/releases/latest"><img src="assets/badge-release.svg" alt="Release"></a></p>
+
+## Downloads - v4.14.6
+
+<p align="center"><a href="https://github.com/argentumcoin/argentum-wallet/releases/latest/download/argentum-wallet-v4.14.6-win-setup.exe"><img src="assets/download-windows.svg" alt="Download Windows"></a> <a href="https://github.com/argentumcoin/argentum-wallet/releases/latest/download/argentum-wallet-v4.14.6-macos.dmg"><img src="assets/download-macos.svg" alt="Download macOS"></a> <a href="https://github.com/argentumcoin/argentum-wallet/releases/latest/download/argentum-wallet-v4.14.6-linux.zip"><img src="assets/download-linux.svg" alt="Download Linux"></a></p>
+
+| Platform | Requirements | File |
+| --- | --- | --- |
+| <img src="assets/platform-windows.svg" alt="platform Windows"> | Windows 10 (1909) or later, 64-bit | [`argentum-wallet-v4.14.6-win-setup.exe`](https://github.com/argentumcoin/argentum-wallet/releases/latest/download/argentum-wallet-v4.14.6-win-setup.exe) |
+| <img src="assets/platform-macos.svg" alt="platform macOS"> | macOS 12 or later | [`argentum-wallet-v4.14.6-macos.dmg`](https://github.com/argentumcoin/argentum-wallet/releases/latest/download/argentum-wallet-v4.14.6-macos.dmg) |
+| <img src="assets/platform-linux.svg" alt="platform Linux"> | x64, Ubuntu 20.04 or later, or equivalent | [`argentum-wallet-v4.14.6-linux.zip`](https://github.com/argentumcoin/argentum-wallet/releases/latest/download/argentum-wallet-v4.14.6-linux.zip) |
 
 
-What is Argentum?
--------------------
+## What this repository does
 
-Argentum is an experimental new digital currency that enables instant payments to
-anyone, anywhere in the world. Argentum uses peer-to-peer technology to operate
-with no central authority: managing transactions and issuing money are carried
-out collectively by the network. Argentum is the name of open source
-software which enables the use of this currency.
+This repository holds the Argentum integration and staging tree. It is the network-side source tree for Argentum (ARG), the proof-of-work cryptocurrency that launched in June 2013 and has produced blocks continuously since then. The tree is where network changes are integrated and staged before they reach a release, and it is the reference for how the chain itself is defined: its consensus rules, its six proof-of-work algorithms and its 45-second block target.
 
-For more information, as well as an immediately usable, binary version of
-the Argentum software, see http://www.argentum.io/
+If you are looking for the wallet you install on a computer, the downloads at the top of this page are the companion Argentum Wallet desktop app, and the client source lives in the [argentum-wallet](https://github.com/argentumcoin/argentum-wallet) repository. This repository is the other side of the project: the network source that the wallet has to agree with.
 
-License
--------
+The default branch is `3.11.4.1`, and the project is released under the MIT license. Six proof-of-work algorithms share the chain (Scrypt, SHA-256d, Lyra2REv2, Myriad-Groestl, Argon2d and Yescrypt), each with its own difficulty, and any of them can find the next block. Difficulty retargets across six slots, which keeps a 45-second target block time. The integration tree is where the code that implements those rules lives and changes.
 
-Argentum is released under the terms of the MIT license. See [COPYING](COPYING) for more
-information or see http://opensource.org/licenses/MIT.
+The Argentum name is used in several other fields, including the metal silver and unrelated products, and none of those are connected to this network. The ticker ARG identifies the cryptocurrency on this chain, which has mined blocks since June 2013 and is not a token issued on another chain. The integration tree belongs to that coin and to no other product.
 
-Building
---------
+## Who uses it
 
-See files in the [doc](doc) directory for generic build instructions for Windows,
-OSX and Unix. Basic requirements:
+Node operators, miners, developers and reviewers use this tree. A miner needs the consensus rules of the network to know what a valid block looks like. A node operator building a node from source needs the same code the wallet validates against. A developer who wants to test a change to the network rules works in the staging tree first, then checks that a desktop client in the argentum-wallet repository agrees with the result.
 
-* GCC and binuntils
-* Git
-* Boost C++ libraries
-* Berkeley DB - Should be version 5.1.29, newer versions are known to work but not guaranteed
-* libssl (part of openssl)
-* [miniupnpc](http://miniupnp.free.fr/) for optional UPNP support
+Wallet users also benefit from it indirectly. Every balance the Argentum Wallet desktop client shows comes from blocks it validated against these rules, and the six-algorithm difficulty schedule that sets the block pace is defined here. When a support question asks why blocks slowed down or why a client on an older chain looks stuck, the answer lives in this tree.
 
-Requirements to build the GUI:
+The Edge wallet repositories on the same account are separate codebases and are not part of this tree. The [edge-react-gui](https://github.com/argentumcoin/edge-react-gui) repository holds Edge Wallet mobile application source, and [edge-currency-bitcoin](https://github.com/argentumcoin/edge-currency-bitcoin) holds the Edge Bitcoin currency plugin.
 
-* QT4 or QT5 development libraries
-* protobuf development libraries
-* libqrencode development libraries
+## Setup
 
-A common question is how to build from Ubuntu, instructions follow:
+The tree is a standard source checkout. Start by installing Git, then clone the default branch:
 
-1. sudo add-apt-repository ppa:bitcoin/bitcoin -y
-2. sudo apt-get update
-3. sudo apt-get install build-essential curl git libminiupnpc-dev libssl-dev m4 -y
-4. sudo apt-get install libprotoc-dev libprotobuf-dev -y
-5. sudo apt-get install libtool automake autoconf make pkg-config -y
-6. sudo apt-get install libpng-dev -y
-7. sudo apt-get install libqrencode-dev -y
-8. sudo apt-get install libqt5-dev -y
-9. sudo apt-get install libboost-all-dev -y
-10. sudo apt-get install libcurl4-openssl-dev -y
-11. git clone git://github.com/argentumproject/argentum.git
-12. cd argentum
-13. See /doc/build_unix.md to build Berkeley DB 5.1.29
-14. ./autogen.sh
-15. ./configure --enable-hardening --disable-tests --disable-upnp-default
-16. make
-Other Build Notes:
-
-If you are compiling yourself, please configure with something like this:
+```bash
+git clone -b 3.11.4.1 https://github.com/argentumcoin/argentum
 ```
-CFLAGS="-O2 -fPIC" CPPFLAGS="-O2 -fPIC" ./configure
-```
-otherwise you'll probably get some errors later on. Additionally, if your CPU supports SSE2, and most modern CPU's do, use this:
-```
-CFLAGS="-O2 -fPIC -DUSE_SSE2" CPPFLAGS="-O2 -fPIC -DUSE_SSE2" ./configure
-```
-That will enable the SSE2 version of the Scrypt algorithm. This may reduce the CPU load when syncing the blockchain.
 
+From there, read the README in the repository for the branch you checked out. It lists the compiler, the build dependencies and the configure steps for that exact branch, and those details change between branches. Build on a machine you control, keep the chain data on a disk with room for growth, and keep a backup of any wallet file the node creates.
 
-Development tips and tricks
----------------------------
+If you only need to hold, send and receive ARG, you do not need this tree at all. Install the companion desktop wallet from the download block on this page. The [setup guides](https://github.com/argentumcoin/argentum-wallet-setup) cover the install prompts for Windows, macOS and Linux, and the [sync guides](https://github.com/argentumcoin/argentum-wallet-sync) explain how the node in the wallet finds peers and follows the tip.
 
-**compiling for debugging**
+## Contents
 
-Run configure with the --enable-debug option, then make. Or run configure with
-CXXFLAGS="-g -ggdb -O0" or whatever debug flags you need.
+The repository contains the integration and staging source on the default branch `3.11.4.1`, the project README that the repository itself carries, and the MIT license file that governs reuse. The branch list in the repository shows the working branches used for integration and staging, and each branch carries its own build notes.
 
-**debug.log**
+On the account side, the related repositories are [argentum-wallet](https://github.com/argentumcoin/argentum-wallet) for the desktop client and its release packages, [argentum-wallet-setup](https://github.com/argentumcoin/argentum-wallet-setup) for installation guides, [argentum-wallet-sync](https://github.com/argentumcoin/argentum-wallet-sync) for peers and block height, [argentum-wallet-backup](https://github.com/argentumcoin/argentum-wallet-backup) for wallet.dat backups, and the two Edge wallet repositories described above.
 
-If the code is behaving strangely, take a look in the debug.log file in the data directory;
-error and debugging message are written there.
+## Documentation and license
 
-The -debug=... command-line option controls debugging; running with just -debug will turn
-on all categories (and give you a very large debug.log file).
+Start with the README in the branch you check out. For the wallet side of the project, the account publishes a set of guides that cover the client in plain steps: the [Argentum Wallet guides](https://github.com/argentumcoin/argentum-wallet-setup) cover installation, the [sync guides](https://github.com/argentumcoin/argentum-wallet-sync) cover peers and height, and the [backup guides](https://github.com/argentumcoin/argentum-wallet-backup) cover wallet.dat and key safety.
 
-The Qt code routes qDebug() output to debug.log under category "qt": run with -debug=qt
-to see it.
+Factual questions about the coin are answered in the article [Argentum Coin (ARG): Proof-of-Work Chain Since 2013](https://github.com/argentumcoin/argentum-wallet/blob/HEAD/argentum-coin-arg.md), which also covers the six algorithms and the retarget window.
 
-**testnet and regtest modes**
+This repository is released under the MIT license. Read the LICENSE file in the repository for the full terms, including the permission to use, copy, modify and distribute the software.
 
-Run with the -testnet option to run with "play argentum" on the test network, if you
-are testing multi-machine code that needs to operate across the internet.
-
-If you are testing something that can run on one machine, run with the -regtest option.
-In regression test mode blocks can be created on-demand; see qa/rpc-tests/ for tests
-that run in -regest mode.
-
-**DEBUG_LOCKORDER**
-
-Argentum is a multithreaded application, and deadlocks or other multithreading bugs
-can be very difficult to track down. Compiling with -DDEBUG_LOCKORDER (configure
-CXXFLAGS="-DDEBUG_LOCKORDER -g") inserts run-time checks to keep track of what locks
-are held, and adds warning to the debug.log file if inconsistencies are detected.
-
-## Argentum Version 3.11.2
-- Update the code base to Bitcoin version 11.2
-- Hard fork for coinbase maturity at Block 2,422,000. New coinbase maturiy will be 100 confirmations
-- Up to date Gitian build scripts and setup guide
-- BIP65 Soft Fork when ~>78% of nodes have upgraded
-- Minimum protocol version is 1050000
-
-## General
-- Scrypt & SHA256D
-- AUXPoW (Merged Mining)
-
-## Blocks
-- Max Block size 10mb
-- 45 Second block time
-- 3 Argentums per block
-
-## Currency Creation
-- 64 million Argentums will be created
-
-## Security
-- Mined blocks mature after 100 confirms (Hard Fork, Block #2,420,000)
-- Argentum is a fast currency, but it does not compromise the safety of the blockchain in the process
-
-## Mining Settings
-Use this to set the algorithm to SHA256D for mining (add to argentum.conf)  
-
-algo=sha256d
-
-## Add nodes to argentum.conf
-addnode=144.76.71.141
-addnode=149.210.234.234
-addnode=157.161.128.63
-addnode=167.160.36.126
-addnode=184.164.129.202
-addnode=217.175.119.125
-addnode=23.152.0.149
-addnode=24.247.103.100
-addnode=34.208.13.90
-addnode=66.56.61.161
-addnode=72.13.188.130
-addnode=74.66.86.127
-addnode=82.155.132.130
-addnode=85.236.188.28
-addnode=92.3.32.28
-addnode=92.3.34.76
-addnode=92.3.40.194
-addnode=92.3.45.249
-addnode=92.3.46.51
-addnode=95.218.175.59
-addnode=95.218.215.95
-
-## Bootstrap
-https://electrum-arg.org/bootstrap.dat  
-sha256 checksum 37020ed0abe02d7bf97a9dde7de0419d278f88866ff9d67419492d2be0dd32db
-
-https://electrum-arg.org/bootstrap.zip  
-
-November 1, 2017
-Block 2,723,638
+The project is the official Argentum (ARG) work on the argentumcoin account. Every download for the desktop client carries a published SHA-256 checksum on the release page, and the release page is the only place to get a package that the project published.
